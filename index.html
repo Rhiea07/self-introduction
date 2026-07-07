@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>노소연 | 자기소개 포트폴리오</title>
+  <style>
+    :root {
+      --navy: #0f2d5c;
+      --blue: #2f6ecb;
+      --sky: #edf5ff;
+      --line: #d9e3f2;
+      --text: #172033;
+      --muted: #667085;
+      --card: rgba(255, 255, 255, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard",
+        "Noto Sans KR", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, #e9f3ff 0, transparent 28%),
+        radial-gradient(circle at 85% 15%, #f3f7ff 0, transparent 24%),
+        linear-gradient(135deg, #f8fbff 0%, #ffffff 55%, #eef5ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .page {
+      width: min(1180px, 100%);
+      min-height: 680px;
+      background: var(--card);
+      border: 1px solid rgba(217, 227, 242, 0.9);
+      border-radius: 28px;
+      box-shadow: 0 24px 80px rgba(15, 45, 92, 0.12);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f0f6ff 100%);
+      padding: 34px 30px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .profile {
+      text-align: center;
+    }
+
+    .profile img {
+      width: 188px;
+      height: 188px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 8px solid #ffffff;
+      box-shadow: 0 16px 36px rgba(15, 45, 92, 0.16);
+      margin-bottom: 18px;
+    }
+
+    .name {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+    }
+
+    .role {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.02em;
+    }
+
+ .slogan {
+    margin-top: 26px;
+    font-size: 22px;          /* 기존 30px → 약 3/4 크기 */
+    line-height: 1.7;         /* 줄 간격 조금 넓게 */
+    letter-spacing: -0.03em;  /* 자간 완화 */
+    font-weight: 600;         /* Bold보다 조금 가볍게 */
+    text-align: center;       /* 가운데 정렬 */
+    color: #6B7D99;           /* 페이지와 어울리는 부드러운 네이비 */
+}
+
+.slogan span {
+    color: #56729A;           /* 마지막 줄만 살짝 진하게 */
+    font-weight: 700;
+}
+
+    .summary {
+      padding: 18px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 1.75;
+      color: #344054;
+    }
+
+    .summary strong {
+      color: var(--navy);
+    }
+
+    .main {
+      padding: 34px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 22px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .headline h1 {
+      font-size: 25px;
+      color: var(--navy);
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    .headline p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 300px;
+    }
+
+    .badge {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: var(--sky);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid #dbeaff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .section {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .section h2 {
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section h2::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-block;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      position: relative;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .year {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 13px;
+      padding-top: 2px;
+    }
+
+    .desc strong {
+      display: block;
+      font-size: 14px;
+      color: #1d2939;
+      margin-bottom: 3px;
+    }
+
+    .desc span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .skill {
+      padding: 12px;
+      border-radius: 16px;
+      background: #f7fbff;
+      border: 1px solid #e3eefc;
+    }
+
+    .skill b {
+      display: block;
+      color: var(--navy);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .skill small {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #f5f8ff;
+      border: 1px solid #e4ebf7;
+      font-size: 12px;
+      color: #344054;
+      font-weight: 700;
+    }
+
+    .rightcol {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .mini-list li {
+      list-style: none;
+      padding-left: 22px;
+      position: relative;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #344054;
+    }
+
+    .mini-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .contact {
+      border-radius: 20px;
+      padding: 15px 18px;
+      background: var(--navy);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .contact span {
+      opacity: 0.9;
+    }
+
+    .toggle {
+      border: 0;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .toggle:hover {
+      background: var(--sky);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        align-items: flex-start;
+      }
+
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+      }
+
+      .badges {
+        justify-content: flex-start;
+        min-width: auto;
+      }
+
+      .contact {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <aside class="hero">
+      <div>
+        <div class="profile">
+          <img src="profile.png" alt="노소연 프로필 사진" />
+          <div class="name">노소연</div>
+          <div class="role">Accounting · Data · AI</div>
+        </div>
+
+        <div class="slogan">
+          숫자를 읽고,<br />
+          데이터를 해석해,<br />
+          <span>더 나은 선택을 만드는 사람</span>
+        </div>
+      </div>
+
+      <div class="summary">
+        <strong>16년 금융 백오피스 경력</strong>을 바탕으로
+        펀드회계, 운용지원, 대외보고, 공정가치평가 검토를 수행해 온
+        금융 데이터 실무자입니다.
+      </div>
+    </aside>
+
+    <section class="main">
+      <div class="topbar">
+        <div class="headline">
+          <h1>Financial Operations & Data Specialist</h1>
+          <p>
+            정확한 회계처리와 보고 경험을 기반으로, 숫자 속 의미를 읽고
+            업무와 의사결정에 필요한 인사이트로 연결합니다.
+          </p>
+        </div>
+        <div class="badges">
+          <span class="badge">Fund Accounting</span>
+          <span class="badge">PEF Operation</span>
+          <span class="badge">Reporting</span>
+          <span class="badge">Valuation Review</span>
+          <span class="badge">Data Analysis</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="section">
+          <h2>Career Journey</h2>
+          <div class="timeline">
+            <div class="item">
+              <div class="year">2007</div>
+              <div class="desc">
+                <strong>펀드서비스 입사</strong>
+                <span>펀드 설정·해지, 기준가격 산출, 잔고대사</span>
+              </div>
+            </div>
+            <div class="item">
+              <div class="year">2013</div>
+              <div class="desc">
+                <strong>펀드회계팀 과장</strong>
+                <span>사모펀드 회계·세무, 재무제표, 투자자보고</span>
+              </div>
+            </div>
+            <div class="item">
+              <div class="year">2020</div>
+              <div class="desc">
+                <strong>자산운용사 경영관리</strong>
+                <span>신탁펀드 운용지원, 계약, 금감원·한국은행 보고</span>
+              </div>
+            </div>
+            <div class="item">
+              <div class="year">2021</div>
+              <div class="desc">
+                <strong>기획관리팀 부장</strong>
+                <span>PEF·SPC 설립/청산, LP보고, 현금흐름 관리</span>
+              </div>
+            </div>
+            <div class="item">
+              <div class="year">2025</div>
+              <div class="desc">
+                <strong>데이터·AI 확장 준비</strong>
+                <span>Python, SQL, AI 활용 기반의 커리어 확장</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="rightcol">
+          <section class="section">
+            <h2>Core Strengths</h2>
+            <div class="skills">
+              <div class="skill">
+                <b>정확성</b>
+                <small>오류 없는 회계처리와 검증 중심 업무</small>
+              </div>
+              <div class="skill">
+                <b>분석력</b>
+                <small>숫자와 보고서에서 원인과 흐름 파악</small>
+              </div>
+              <div class="skill">
+                <b>커뮤니케이션</b>
+                <small>LP, 감독기관, 내부부서 보고 경험</small>
+              </div>
+              <div class="skill">
+                <b>책임감</b>
+                <small>마감·감사·보고 업무를 안정적으로 수행</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Skills & Certificates</h2>
+            <div class="chips">
+              <span class="chip">Excel</span>
+              <span class="chip">PowerPoint</span>
+              <span class="chip">MS Word</span>
+              <span class="chip">한글</span>
+              <span class="chip">Python</span>
+              <span class="chip">SQL</span>
+              <span class="chip">AI 활용</span>
+              <span class="chip">Data Analysis</span>
+            </div>
+            <ul class="mini-list" style="margin-top: 14px">
+              <li>자격증 영역은 보유 자격증명 입력 후 업데이트 가능</li>
+              <li>데이터 분석 및 AI 활용 역량을 지속적으로 확장 중</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="contact">
+        <span>📍 Seoul, Korea</span>
+        <span>✉️ email@example.com</span>
+        <span>☎ 010-0000-0000</span>
+        <button class="toggle" onclick="toggleDetail()">자기소개 보기</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleDetail() {
+      const existing = document.querySelector(".intro-popup");
+      if (existing) {
+        existing.remove();
+        return;
+      }
+
+      const box = document.createElement("div");
+      box.className = "intro-popup";
+      box.style.position = "fixed";
+      box.style.left = "50%";
+      box.style.bottom = "28px";
+      box.style.transform = "translateX(-50%)";
+      box.style.maxWidth = "760px";
+      box.style.width = "calc(100% - 48px)";
+      box.style.padding = "18px 22px";
+      box.style.borderRadius = "18px";
+      box.style.background = "#ffffff";
+      box.style.border = "1px solid #d9e3f2";
+      box.style.boxShadow = "0 18px 50px rgba(15,45,92,.18)";
+      box.style.fontSize = "14px";
+      box.style.lineHeight = "1.7";
+      box.style.color = "#344054";
+      box.innerHTML =
+        "<strong style='color:#0f2d5c'>자기소개</strong><br>" +
+        "저는 금융 백오피스 분야에서 16년간 펀드회계, 운용지원, 대외보고 업무를 수행하며 숫자의 정확성과 데이터의 신뢰를 쌓아왔습니다. " +
+        "앞으로는 회계 실무 경험에 데이터 분석과 AI 활용 역량을 더해, 더 나은 의사결정을 돕는 전문가로 성장하고자 합니다.";
+      document.body.appendChild(box);
+
+      setTimeout(() => {
+        if (box.parentNode) box.remove();
+      }, 9000);
+    }
+  </script>
+</body>
+</html>
